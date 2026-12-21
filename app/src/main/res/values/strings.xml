@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Androdive</string>
+    <string name="accessibility_service_label">Androdive Screen Control</string>
+    <string name="accessibility_service_description">Allows Androdive to perform taps, swipes, text input, and navigation actions on your screen when you instruct the AI.</string>
+</resources>

@@ -1,0 +1,41 @@
+# Androdive Architecture
+
+## Overview
+
+Androdive runs a foreground service (`AndrodiveSessionService`) that bridges four Android system subsystems with the Gemini Live WebSocket API (`BidiGenerateContent` on `v1beta`):
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                   AndrodiveSessionService                   │
+│                                                             │
+│  ScreenStreamer (MediaProjection -> 720p JPEG @ 1-3 FPS)    │
+│        │                                                    │
+│        ▼                                                    │
+│  GeminiLiveClient (OkHttp WebSocket -> models/gemini-4-live)│
+│        ▲                                 │                  │
+│        │                                 ▼                  │
+│  AudioEngine (16kHz PCM in / 24kHz out)  ToolCall Executor  │
+│                                          │                  │
+│                    ┌─────────────────────┴───────────────┐  │
+│                    ▼                                     ▼  │
+│         OverlayManager                    AndrodiveA11ySvc  │
+│   (Pill + Tap/Highlight Rings)         (Tap, Swipe, Type)   │
+└─────────────────────────────────────────────────────────────┘
+```
+
+## Key Components
+
+| Component | File | Responsibility |
+| :--- | :--- | :--- |
+| Config & Key Pool | `config/AndrodiveConfig.kt` | Stores multi-line API keys, active key index, FPS, and proactive video setting. |
+| Live WebSocket Client | `live/GeminiLiveClient.kt` | Manages `setup`, `realtimeInput` (`audio`, `video`, `text`), `toolCall`, `toolResponse`, and quota detection. |
+| Screen Streamer | `capture/ScreenStreamer.kt` | Uses `MediaProjection` + `ImageReader` + `VirtualDisplay` to emit throttled JPEG frames. |
+| Audio Engine | `audio/AudioEngine.kt` | `AudioRecord` (16 kHz mono PCM + AEC) and `AudioTrack` (24 kHz mono PCM) with instant `clearPlayback()` on `interrupted`. |
+| Overlay Manager | `overlay/OverlayManager.kt` | Draggable floating control pill and non-touchable `Canvas` annotation overlay. |
+| Accessibility Service | `accessibility/AndrodiveAccessibilityService.kt` | Maps normalized `0..1000` coordinates to screen pixels and dispatches gestures / text actions. |
+
+## Multi-Key Auto-Rotation
+
+1. `AndrodiveConfig` parses newline/comma/semicolon-separated Gemini API keys into a distinct list.
+2. `GeminiLiveClient` monitors HTTP failure codes (`429`, `403`, `401`, `503`), WebSocket close codes (`1008`, `1011`, `1013`), and server `error` payloads for quota/resource exhaustion.
+3. On exhaustion, `AndrodiveSessionService.onQuotaExhausted()` calls `config.rotateToNextKey()`, closes the exhausted WebSocket, and immediately opens a new `GeminiLiveClient` connection while keeping `ScreenStreamer` and `AudioEngine` running.
