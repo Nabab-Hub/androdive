@@ -85,6 +85,11 @@ cd androdive
 
 The output APK is generated at `app/build/outputs/apk/debug/app-debug.apk`.
 
+## Troubleshooting
+
+- **Play Protect blocks sideloading:** Open **Play Store → Profile → Play Protect → Settings** and temporarily disable *Scan apps with Play Protect* while installing, or install via ADB (`adb install -r androdive.apk`).
+- **Accessibility Service restricted (Android 13+ / Realme UI / ColorOS):** Go to **Settings → Apps → Androdive → ⋮ (top right) → Allow restricted settings**, then enable *Androdive Screen Control* under Accessibility.
+
 ## Privacy & Safety
 
 - Screen frames and audio are streamed directly from your device to Google's Gemini Live API using your own API key(s) — Androdive has no intermediate backend server.
