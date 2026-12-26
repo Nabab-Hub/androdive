@@ -1,0 +1,17 @@
+name: Feature Request
+description: Suggest a new capability, tool call, or UI improvement for Androdive
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature Summary
+      description: What would you like Androdive to do?
+    validations:
+      required: true
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Use Case
+      description: How does this improve real-time screen or voice control?
