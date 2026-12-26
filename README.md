@@ -97,4 +97,4 @@ The output APK is generated at `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## License
 
-MIT License — see [LICENSE](LICENSE).
+MIT License — see [LICENSE](LICENSE). Contributions are welcome via [CONTRIBUTING.md](CONTRIBUTING.md)!
