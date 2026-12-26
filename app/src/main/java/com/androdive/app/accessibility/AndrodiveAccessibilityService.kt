@@ -47,6 +47,9 @@ class AndrodiveAccessibilityService : AccessibilityService() {
         return (normY.coerceIn(0, 1000) / 1000f) * h
     }
 
+    /**
+     * Dispatches a single tap gesture at normalized (0..1000) coordinates.
+     */
     suspend fun tap(normX: Int, normY: Int): Boolean {
         return dispatchPath(
             path = Path().apply { moveTo(toPixelX(normX), toPixelY(normY)) },
