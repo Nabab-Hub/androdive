@@ -67,6 +67,10 @@ Paste one or more Gemini API keys from [Google AI Studio](https://aistudio.googl
 | `highlight_area(x, y, label)` | Draw a visual highlight ring and label over the screen |
 | `press_back` / `press_home` / `open_recents` | Global Android navigation actions |
 
+## Multi-Key Rotation
+
+Paste multiple Gemini API keys (one per line, or separated by commas/semicolons) in the configuration field. Whenever the active key receives a `429`, `403`, `401`, `503`, or `RESOURCE_EXHAUSTED` response, Androdive automatically rotates to the next key and reconnects the WebSocket without dropping your screen or audio session.
+
 ## Architecture
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full system diagram, WebSocket protocol details, coordinate mapping, and key-rotation lifecycle.
