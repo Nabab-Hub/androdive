@@ -327,6 +327,9 @@ class AndrodiveSessionService : Service(), GeminiLiveListener {
         }
     }
 
+    /**
+     * Rotates to the next configured Gemini API key on quota exhaustion without stopping capture.
+     */
     override fun onQuotaExhausted(reason: String) {
         val totalKeys = config.apiKeys.size
         if (totalKeys > 1 && rotationAttempts < totalKeys - 1) {
