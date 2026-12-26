@@ -38,6 +38,9 @@ class ScreenStreamer(
         }
     }
 
+    /**
+     * Starts capturing the device display via VirtualDisplay and emitting JPEG frames.
+     */
     fun start() {
         val metrics = context.resources.displayMetrics
         val captureWidth = metrics.widthPixels
