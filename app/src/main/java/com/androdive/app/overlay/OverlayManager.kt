@@ -82,6 +82,9 @@ class OverlayManager(
         }
     }
 
+    /**
+     * Displays a temporary animated highlight ring with a text label at normalized coordinates.
+     */
     fun showHighlight(normX: Int, normY: Int, label: String) {
         mainHandler.post {
             annotationView?.showIndicator(normX, normY, label, isHighlight = true)
