@@ -39,3 +39,10 @@ Androdive runs a foreground service (`AndrodiveSessionService`) that bridges fou
 1. `AndrodiveConfig` parses newline/comma/semicolon-separated Gemini API keys into a distinct list.
 2. `GeminiLiveClient` monitors HTTP failure codes (`429`, `403`, `401`, `503`), WebSocket close codes (`1008`, `1011`, `1013`), and server `error` payloads for quota/resource exhaustion.
 3. On exhaustion, `AndrodiveSessionService.onQuotaExhausted()` calls `config.rotateToNextKey()`, closes the exhausted WebSocket, and immediately opens a new `GeminiLiveClient` connection while keeping `ScreenStreamer` and `AudioEngine` running.
+
+## WebSocket Message Lifecycle
+
+1. **Setup**: Client sends `setup` with `model: "models/gemini-4-live"`, `responseModalities: ["AUDIO"]`, `systemInstruction`, `tools`, and optional `proactivity.proactiveVideo`.
+2. **Setup Complete**: Server replies with `setupComplete`; client starts `AudioEngine` and `ScreenStreamer`.
+3. **Realtime Input**: Client streams `realtimeInput.audio` (`audio/pcm;rate=16000`), `realtimeInput.video` (`image/jpeg`), and `realtimeInput.text`.
+4. **Server Content & Tool Calls**: Server streams `serverContent.modelTurn.parts` (24kHz PCM audio), transcripts, `interrupted` signals, and `toolCall.functionCalls` answered via `toolResponse.functionResponses`.
