@@ -19,6 +19,17 @@
 
 **Androdive** streams a continuous live video feed of your Android screen alongside bidirectional 16 kHz / 24 kHz PCM voice over the **Gemini Live API** (`models/gemini-4-live`), letting the AI see what is on your phone, speak naturally with instant barge-in, highlight UI elements with on-screen overlays, and execute taps, swipes, typing, and navigation via Android's `AccessibilityService`.
 
+## Contents
+
+- [Features](#features)
+- [Quick Start](#quick-start)
+- [Supported AI Tools](#supported-ai-tools)
+- [Multi-Key Rotation](#multi-key-rotation)
+- [Architecture](#architecture)
+- [Building from Source](#building-from-source)
+- [Troubleshooting](#troubleshooting)
+- [Privacy & Safety](#privacy--safety)
+
 ## Features
 
 - **Real-Time Screen Streaming (`MediaProjection`)**: Continuously captures and downscales your display to 720p JPEG frames (1–3 FPS configurable) with zero screenshot-loop lag.
