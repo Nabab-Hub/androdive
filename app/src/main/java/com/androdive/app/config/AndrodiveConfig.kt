@@ -26,6 +26,9 @@ class AndrodiveConfig(context: Context) {
         get() = prefs.getInt(KEY_CURRENT_INDEX, 0).coerceAtLeast(0)
         set(value) = prefs.edit().putInt(KEY_CURRENT_INDEX, value.coerceAtLeast(0)).apply()
 
+    /**
+     * Returns the currently active Gemini API key, or null if none are configured.
+     */
     fun activeApiKey(): String? {
         val keys = apiKeys
         if (keys.isEmpty()) return null
