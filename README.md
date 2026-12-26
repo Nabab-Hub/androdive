@@ -56,6 +56,17 @@ Open **Androdive** and enable the required permissions from the home checklist:
 ### 3. Add Gemini API Key(s)
 Paste one or more Gemini API keys from [Google AI Studio](https://aistudio.google.com/) (one per line to enable automatic quota rotation), choose your frame rate, and tap **Start Androdive**.
 
+## Supported AI Tools
+
+| Tool | Description |
+| :--- | :--- |
+| `tap(x, y)` | Tap at normalized `0..1000` screen coordinates |
+| `long_press(x, y, duration_ms)` | Long-press an element |
+| `swipe(start_x, start_y, end_x, end_y)` | Scroll or swipe across the screen |
+| `type_text(text)` | Enter text into the currently focused input field |
+| `highlight_area(x, y, label)` | Draw a visual highlight ring and label over the screen |
+| `press_back` / `press_home` / `open_recents` | Global Android navigation actions |
+
 ## Architecture
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full system diagram, WebSocket protocol details, coordinate mapping, and key-rotation lifecycle.
