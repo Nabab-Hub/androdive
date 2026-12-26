@@ -46,3 +46,11 @@ Androdive runs a foreground service (`AndrodiveSessionService`) that bridges fou
 2. **Setup Complete**: Server replies with `setupComplete`; client starts `AudioEngine` and `ScreenStreamer`.
 3. **Realtime Input**: Client streams `realtimeInput.audio` (`audio/pcm;rate=16000`), `realtimeInput.video` (`image/jpeg`), and `realtimeInput.text`.
 4. **Server Content & Tool Calls**: Server streams `serverContent.modelTurn.parts` (24kHz PCM audio), transcripts, `interrupted` signals, and `toolCall.functionCalls` answered via `toolResponse.functionResponses`.
+
+## Normalized Coordinate System
+
+All UI actions (`tap`, `long_press`, `swipe`, `highlight_area`) use a resolution-independent `0..1000` grid:
+- `x = 0` is the left edge; `x = 1000` is the right edge.
+- `y = 0` is the top edge; `y = 1000` is the bottom edge.
+
+`AndrodiveAccessibilityService` converts normalized coordinates into device pixels using `resources.displayMetrics` at dispatch time.
