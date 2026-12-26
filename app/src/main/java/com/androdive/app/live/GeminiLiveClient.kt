@@ -89,6 +89,9 @@ class GeminiLiveClient(
         })
     }
 
+    /**
+     * Sends a 16 kHz mono PCM audio chunk over the active Live WebSocket session.
+     */
     fun sendAudio(pcm16k: ByteArray) {
         if (!setupCompleted.get()) return
         val b64 = Base64.encodeToString(pcm16k, Base64.NO_WRAP)
