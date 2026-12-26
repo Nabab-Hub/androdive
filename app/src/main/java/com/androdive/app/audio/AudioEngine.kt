@@ -127,6 +127,9 @@ class AudioEngine(
         }
     }
 
+    /**
+     * Immediately flushes queued AI audio output when the user interrupts (barge-in).
+     */
     fun clearPlayback() {
         playbackQueue.clear()
         runCatching {
