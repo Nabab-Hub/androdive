@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Architecture Docs
+    url: https://github.com/Nabab-Hub/androdive/blob/main/docs/ARCHITECTURE.md
+    about: Read how Androdive streams screen, audio, and tool calls.
