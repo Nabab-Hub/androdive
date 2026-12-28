@@ -125,6 +125,9 @@ class GeminiLiveClient(
         webSocket?.send(payload.toString())
     }
 
+    /**
+     * Sends a real-time text prompt mid-session without interrupting audio/video streams.
+     */
     fun sendText(text: String) {
         if (!setupCompleted.get()) return
         val payload = JSONObject().put(
