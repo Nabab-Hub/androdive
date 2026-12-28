@@ -137,6 +137,9 @@ class GeminiLiveClient(
         webSocket?.send(payload.toString())
     }
 
+    /**
+     * Sends the execution result of a model-requested function call back to Gemini Live.
+     */
     fun sendToolResponse(id: String, name: String, result: JSONObject) {
         val responseObj = JSONObject()
             .put("id", id)
