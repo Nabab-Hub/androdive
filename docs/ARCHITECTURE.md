@@ -54,3 +54,9 @@ All UI actions (`tap`, `long_press`, `swipe`, `highlight_area`) use a resolution
 - `y = 0` is the top edge; `y = 1000` is the bottom edge.
 
 `AndrodiveAccessibilityService` converts normalized coordinates into device pixels using `resources.displayMetrics` at dispatch time.
+
+## Audio Streaming & Barge-In
+
+- **Input:** `AudioRecord` captures 16 kHz, 16-bit mono PCM (`audio/pcm;rate=16000`) using `VOICE_COMMUNICATION` with hardware `AcousticEchoCanceler` when available.
+- **Output:** `AudioTrack` plays 24 kHz, 16-bit mono PCM responses on `USAGE_ASSISTANT`.
+- **Barge-In:** When Gemini Live emits `serverContent.interrupted = true`, `AudioEngine.clearPlayback()` flushes the playback queue immediately.
