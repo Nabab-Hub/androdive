@@ -81,6 +81,9 @@ class AndrodiveAccessibilityService : AccessibilityService() {
         return dispatchPath(path, durationMs.coerceIn(100L, 2000L))
     }
 
+    /**
+     * Sets text on the currently focused editable AccessibilityNodeInfo.
+     */
     fun typeText(text: String): Boolean {
         val focused = findFocus(AccessibilityNodeInfo.FOCUS_INPUT)
             ?: rootInActiveWindow?.findFocusedEditable()
