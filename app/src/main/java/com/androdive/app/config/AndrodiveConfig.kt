@@ -37,6 +37,7 @@ class AndrodiveConfig(context: Context) {
 
     /**
      * Advances to the next API key in the pool and returns it, or null if fewer than 2 keys exist.
+     * Wraps around to index 0 after reaching the last key.
      */
     fun rotateToNextKey(): String? {
         val keys = apiKeys
