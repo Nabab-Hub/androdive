@@ -121,6 +121,9 @@ class AudioEngine(
         }, "AndrodiveAudioPlay").apply { start() }
     }
 
+    /**
+     * Enqueues a 24 kHz mono 16-bit PCM audio chunk for speaker playback.
+     */
     fun enqueueOutputPcm(pcm24k: ByteArray) {
         if (running.get() && pcm24k.isNotEmpty()) {
             playbackQueue.offer(pcm24k)
