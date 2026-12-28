@@ -116,6 +116,9 @@ class ScreenStreamer(
         )
     }
 
+    /**
+     * Releases VirtualDisplay, ImageReader, background thread, and MediaProjection resources.
+     */
     fun stop() {
         runCatching { mediaProjection.unregisterCallback(projectionCallback) }
         runCatching { virtualDisplay?.release() }
