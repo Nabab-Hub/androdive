@@ -64,6 +64,9 @@ class AndrodiveAccessibilityService : AccessibilityService() {
         )
     }
 
+    /**
+     * Dispatches a swipe gesture between normalized (0..1000) start and end points.
+     */
     suspend fun swipe(
         startX: Int,
         startY: Int,
