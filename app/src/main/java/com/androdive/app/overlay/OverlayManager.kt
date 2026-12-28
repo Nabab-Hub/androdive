@@ -76,6 +76,9 @@ class OverlayManager(
         }
     }
 
+    /**
+     * Displays a brief tap ring animation at normalized (0..1000) coordinates.
+     */
     fun showTapIndicator(normX: Int, normY: Int, label: String? = null) {
         mainHandler.post {
             annotationView?.showIndicator(normX, normY, label, isHighlight = false)
