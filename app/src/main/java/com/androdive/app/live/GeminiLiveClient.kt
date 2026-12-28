@@ -107,6 +107,9 @@ class GeminiLiveClient(
         webSocket?.send(payload.toString())
     }
 
+    /**
+     * Sends a JPEG-encoded screen frame over the active Live WebSocket session.
+     */
     fun sendVideoFrame(jpegBytes: ByteArray) {
         if (!setupCompleted.get()) return
         val b64 = Base64.encodeToString(jpegBytes, Base64.NO_WRAP)
