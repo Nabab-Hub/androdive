@@ -47,6 +47,9 @@ data class SessionUiState(
     val logs: List<String> = emptyList()
 )
 
+/**
+ * Holds observable session status and live activity logs shared with the UI.
+ */
 object AndrodiveSessionState {
     private val _state = MutableStateFlow(SessionUiState())
     val state: StateFlow<SessionUiState> = _state.asStateFlow()
