@@ -82,6 +82,9 @@ import com.androdive.app.service.AndrodiveSessionState
 import com.androdive.app.service.SessionStatus
 import com.androdive.app.ui.theme.AndrodiveTheme
 
+/**
+ * Entry point activity hosting the Compose setup checklist, API key pool editor, and session logs.
+ */
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
