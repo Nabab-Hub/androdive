@@ -69,6 +69,9 @@ object AndrodiveSessionState {
         _state.update { it.copy(logs = emptyList()) }
     }
 
+    /**
+     * Sends a user text prompt to Gemini Live and appends it to the activity log.
+     */
     fun sendText(text: String) {
         activeService?.sendText(text)
     }
@@ -207,6 +210,9 @@ class AndrodiveSessionService : Service(), GeminiLiveListener {
         )
     }
 
+    /**
+     * Sends a user text prompt to Gemini Live and appends it to the activity log.
+     */
     fun sendText(text: String) {
         if (text.isBlank()) return
         AndrodiveSessionState.appendLog("You: $text")
