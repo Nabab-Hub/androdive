@@ -6,6 +6,9 @@ type SpotlightProps = {
   fill?: string;
 };
 
+/**
+ * Radial SVG spotlight effect for hero backgrounds.
+ */
 export const Spotlight = ({ className, fill }: SpotlightProps) => {
   return (
     <svg
