@@ -60,3 +60,9 @@ All UI actions (`tap`, `long_press`, `swipe`, `highlight_area`) use a resolution
 - **Input:** `AudioRecord` captures 16 kHz, 16-bit mono PCM (`audio/pcm;rate=16000`) using `VOICE_COMMUNICATION` with hardware `AcousticEchoCanceler` when available.
 - **Output:** `AudioTrack` plays 24 kHz, 16-bit mono PCM responses on `USAGE_ASSISTANT`.
 - **Barge-In:** When Gemini Live emits `serverContent.interrupted = true`, `AudioEngine.clearPlayback()` flushes the playback queue immediately.
+
+## Permissions & Foreground Service
+
+- `FOREGROUND_SERVICE_MEDIA_PROJECTION` and `FOREGROUND_SERVICE_MICROPHONE` keep screen capture and voice active across apps.
+- `SYSTEM_ALERT_WINDOW` powers the draggable control pill and non-touchable annotation canvas.
+- `BIND_ACCESSIBILITY_SERVICE` enables gesture dispatch and focused text input.
