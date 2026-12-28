@@ -1,0 +1,16 @@
+{
+  "name": "Androdive",
+  "short_name": "Androdive",
+  "description": "Real-time AI screen and voice agent for Android powered by Gemini 4 Live.",
+  "start_url": "/androdive/",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "icons": [
+    {
+      "src": "/androdive/logo.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    }
+  ]
+}
