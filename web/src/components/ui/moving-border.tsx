@@ -4,6 +4,9 @@ import React from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
+/**
+ * Animated gradient-border CTA link inspired by Aceternity UI Moving Border.
+ */
 export function MovingBorderButton({
   children,
   className,
